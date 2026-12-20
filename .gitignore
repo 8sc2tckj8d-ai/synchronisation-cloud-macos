@@ -1,0 +1,9 @@
+*
+!README.md
+!.gitignore
+!sync.py
+!test_sync.py
+!build.py
+!CloudFolderSync.m
+!launch-agent.example.plist
+!config.example.json
