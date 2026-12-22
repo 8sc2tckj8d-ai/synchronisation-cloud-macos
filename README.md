@@ -103,7 +103,7 @@ Deux passages déclenchés par le minuteur à 45 secondes d’intervalle ont cop
 
 ## Licence
 
-Ce dépôt ne précise actuellement aucune licence de réutilisation.
+Ce projet est distribué sous [licence MIT](LICENSE). Conservez la mention de copyright et le texte de la licence dans toute copie ou partie substantielle du logiciel.
 
 ## Contrôle automatisé
 
