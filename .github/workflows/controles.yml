@@ -1,0 +1,21 @@
+name: Contrôles sur données fictives
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Syntaxe Python
+        run: python3 -m compileall -q .
+      - name: Vérifications locales
+        run: |
+          python3 -m unittest discover

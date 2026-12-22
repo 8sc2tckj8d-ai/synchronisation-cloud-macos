@@ -57,6 +57,8 @@ def scan(root, prior):
     visit(root)
     return found
 
+# Un dossier indisponible ne doit jamais être interprété comme une
+# demande de suppression de toutes les copies sur l’autre volume.
 def check_roots():
     for root in (SRC, DST):
         if root.is_symlink() or not stat.S_ISREG((root / MARKER).lstat().st_mode):
@@ -97,6 +99,7 @@ def copy(src, dst, expected, before=None):
         if digest(tmp) != expected: raise RuntimeError(f'copy mismatch: {src}')
         check_roots()
         unchanged(dst, before)
+        # Remplacer la destination seulement après les contrôles de copie.
         os.replace(tmp, dst)
     finally: tmp.unlink(missing_ok=True)
 
@@ -136,14 +139,22 @@ def main():
                 conflicts.append(rel); log('CONFLIT état incohérent ' + rel)
         elif x:
             if old and not xc:
-                backup(SRC/rel, 'icloud', rel, old); check_roots(); unchanged(DST/rel, None); (SRC/rel).unlink(); log('Suppression Google → iCloud ' + rel)
+                backup(SRC/rel, 'icloud', rel, old)
+                check_roots()
+                unchanged(DST/rel, None)
+                (SRC/rel).unlink()
+                log('Suppression Google → iCloud ' + rel)
             elif old and xc:
                 conflicts.append(rel); log('CONFLIT suppression Google / modification iCloud ' + rel)
             else:
                 copy(SRC/rel, DST/rel, x['hash']); log('iCloud → Google ' + rel)
         elif y:
             if old and not yc:
-                backup(DST/rel, 'google', rel, old); check_roots(); unchanged(SRC/rel, None); (DST/rel).unlink(); log('Suppression iCloud → Google ' + rel)
+                backup(DST/rel, 'google', rel, old)
+                check_roots()
+                unchanged(SRC/rel, None)
+                (DST/rel).unlink()
+                log('Suppression iCloud → Google ' + rel)
             elif old and yc:
                 conflicts.append(rel); log('CONFLIT suppression iCloud / modification Google ' + rel)
             else:
@@ -157,6 +168,8 @@ def main():
         elif rel in a or rel in b:
             if rel not in conflicts:
                 raise RuntimeError('inventory changed, retry required')
+            # Garder la dernière version commune pour que le prochain passage
+            # ne considère pas un conflit non résolu comme déjà traité.
             if rel in prior['src'] and rel in prior['dst']:
                 pa[rel], pb[rel] = prior['src'][rel], prior['dst'][rel]
     save({'src': pa, 'dst': pb})

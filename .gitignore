@@ -7,3 +7,6 @@
 !CloudFolderSync.m
 !launch-agent.example.plist
 !config.example.json
+!.github/
+!.github/workflows/
+!.github/workflows/controles.yml

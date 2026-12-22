@@ -11,6 +11,8 @@ apps.mkdir(exist_ok=True)
 target = apps / 'CloudFolderSync.app'
 if target.exists():
     raise SystemExit("Une installation existe déjà. Déplacez-la avant de reconstruire.")
+# Assembler sur le volume de destination pour ne publier le paquet
+# qu’après la préparation de tous ses composants.
 with tempfile.TemporaryDirectory(dir=apps) as tmp:
     app = Path(tmp) / target.name
     contents = app / 'Contents'

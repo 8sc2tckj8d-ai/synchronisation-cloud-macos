@@ -100,3 +100,15 @@ Le code de sortie de l’agent concerne la commande `open`. Vérifier aussi l’
 ## Validation sur Mac
 
 Deux passages déclenchés par le minuteur à 45 secondes d’intervalle ont copié les témoins dans les deux sens puis propagé leur suppression. Les deux sauvegardes correspondaient aux contenus de départ. Le contrôle en ligne a confirmé l’apparition puis le retrait des témoins dans Google Drive. Après retour à 300 secondes, le passage au chargement de l’agent s’est terminé sans conflit. Les empreintes des fichiers locaux concordaient. La comparaison avec Google Drive en ligne portait sur les chemins et les tailles. Le service iCloud distant n’a pas été vérifié séparément.
+
+## Licence
+
+Ce dépôt ne précise actuellement aucune licence de réutilisation.
+
+## Contrôle automatisé
+
+Depuis la racine du dépôt, lancer `python3 -m unittest discover`. Les tests utilisent des données fictives.
+
+## Assistance par IA
+
+OpenAI Codex a contribué à la rédaction ou à la revue de ce projet. L’auteur reste responsable des choix techniques et de la publication.
